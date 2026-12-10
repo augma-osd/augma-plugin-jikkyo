@@ -1,0 +1,6 @@
+{
+  "id": "jikko",
+  "label": "実況コメント",
+  "type": "live-overlay-v1",
+  "exec": "@PREFIX@/bin/augma-plugin-jikkyo"
+}

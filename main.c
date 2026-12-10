@@ -47,6 +47,7 @@ typedef struct {
     struct wl_compositor *compositor;
     struct wl_subcompositor *subcompositor;
     struct wl_shm *shm;
+    struct wl_callback *frame;
 } App;
 
 static void comment_free(gpointer data) {
@@ -94,22 +95,60 @@ static void render_comment(Comment *c, int height) {
     g_object_unref(map);
 }
 
+typedef struct { int x1, y1, x2, y2; bool valid; } Damage;
+
+static void frame_done(void *data, struct wl_callback *callback, uint32_t time) {
+    (void)time;
+    App *app = data;
+    wl_callback_destroy(callback);
+    app->frame = NULL;
+}
+
+static const struct wl_callback_listener frame_listener = { .done = frame_done };
+
+static void extend_damage(Damage *d, App *app, int x, int y, int w, int h) {
+    int x1 = MAX(0, x), y1 = MAX(0, y);
+    int x2 = MIN(app->width, x + w), y2 = MIN(app->height, y + h);
+    if (x1 >= x2 || y1 >= y2) return;
+    if (!d->valid) { *d = (Damage){ x1, y1, x2, y2, true }; return; }
+    d->x1 = MIN(d->x1, x1); d->y1 = MIN(d->y1, y1);
+    d->x2 = MAX(d->x2, x2); d->y2 = MAX(d->y2, y2);
+}
+
 static gboolean tick(gpointer data) {
     App *app = data;
+    if (app->frame) return G_SOURCE_CONTINUE;
     gint64 now = g_get_monotonic_time();
     struct wl_surface *parent = gdk_wayland_window_get_wl_surface(gtk_widget_get_window(app->probe));
+    Damage damage[32] = {0};
+    bool changed = false;
     for (guint i = 0; i < app->items->len;) {
         Comment *c = g_ptr_array_index(app->items, i);
-        if (c->drawn) wl_surface_damage(parent, c->last_x, c->last_y, c->width, c->height);
-        if (now - c->start >= 6000000) { g_ptr_array_remove_index(app->items, i); continue; }
-        position_comment(app, c, now, &c->last_x, &c->last_y);
-        wl_subsurface_set_position(c->subsurface, c->last_x, c->last_y);
-        wl_surface_damage(parent, c->last_x, c->last_y, c->width, c->height);
+        if (now - c->start >= 6000000) {
+            if (c->drawn) extend_damage(&damage[c->lane], app, c->last_x, c->last_y, c->width, c->height);
+            g_ptr_array_remove_index(app->items, i); changed = true; continue;
+        }
+        int x, y;
+        position_comment(app, c, now, &x, &y);
+        if (c->drawn && x == c->last_x && y == c->last_y) { i++; continue; }
+        if (c->drawn) extend_damage(&damage[c->lane], app, c->last_x, c->last_y, c->width, c->height);
+        c->last_x = x; c->last_y = y;
+        wl_subsurface_set_position(c->subsurface, x, y);
+        extend_damage(&damage[c->lane], app, x, y, c->width, c->height);
         c->drawn = true;
+        changed = true;
         i++;
     }
-    wl_surface_commit(parent);
-    wl_display_flush(app->display);
+    if (changed) {
+        for (int i = 0; i < app->lane_count; i++) {
+            Damage *d = &damage[i];
+            if (d->valid) wl_surface_damage(parent, d->x1, d->y1, d->x2 - d->x1, d->y2 - d->y1);
+        }
+        app->frame = wl_surface_frame(parent);
+        wl_callback_add_listener(app->frame, &frame_listener, app);
+        wl_surface_commit(parent);
+        wl_display_flush(app->display);
+    }
     if (app->items->len) return G_SOURCE_CONTINUE;
     app->timer = 0;
     return G_SOURCE_REMOVE;
@@ -478,6 +517,7 @@ int main(int argc, char **argv) {
     g_thread_pool_free(app.render_pool, FALSE, TRUE);
     if (app.watch) g_object_unref(app.watch);
     if (app.comments) g_object_unref(app.comments);
+    if (app.frame) wl_callback_destroy(app.frame);
     gtk_widget_destroy(app.probe);
     g_object_unref(app.session);
     g_ptr_array_unref(app.items);

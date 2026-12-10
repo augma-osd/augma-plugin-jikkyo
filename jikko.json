@@ -2,5 +2,8 @@
   "id": "jikko",
   "label": "実況コメント",
   "type": "live-overlay-v1",
+  "default_enabled": true,
+  "quick_tools": true,
+  "suspend_on_osd": true,
   "exec": "@PREFIX@/bin/augma-plugin-jikkyo"
 }

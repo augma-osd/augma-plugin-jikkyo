@@ -1,5 +1,10 @@
 # augma-plugin-jikkyo
 
+The plugin owns the `augma-plugin-jikkyo` gettext domain. Augma supplies the UI
+language in `AUGMA_LOCALE`; Japanese is the source language. Extract with
+`make update-pot` and merge catalogs with `make update-po`. Translation files
+are installed with the plugin. Broadcast comments are never translated.
+
 Optional native live-comment overlay for Augma. The host discovers the installed
 manifest, starts the process with `--network-id` and `--service-id`, and stops it
 when the live service changes. NX-Jikkyo supplies its own comments and relayed

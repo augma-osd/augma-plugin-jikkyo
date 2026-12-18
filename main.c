@@ -16,6 +16,10 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #include <glib-unix.h>
+#include <libintl.h>
+#include <locale.h>
+
+#define N_(s) (s)
 
 typedef struct {
     char *text;
@@ -309,14 +313,14 @@ static void receive_comment(App *app, struct json_object *root) {
 
 static gboolean mock_comment(gpointer data) {
     static const char *messages[] = {
-        "こんにちは、実況コメントの表示テストです", "これはテレビで読みやすい大きさ？",
+        N_("こんにちは、実況コメントの表示テストです"), "これはテレビで読みやすい大きさ？",
         "右から左へ流れるコメント", "画面の動きは滑らかですか", "日本語 ABC 123 ♪",
         "長めのコメントも同じ画面で確認できます", "映像と一緒に再生中", "色付きコメント"
     };
     static unsigned int index;
     struct json_object *root = json_object_new_object();
     struct json_object *chat = json_object_new_object();
-    json_object_object_add(chat, "content", json_object_new_string(messages[index % G_N_ELEMENTS(messages)]));
+    json_object_object_add(chat, "content", json_object_new_string(dgettext("augma-plugin-jikkyo", messages[index % G_N_ELEMENTS(messages)])));
     json_object_object_add(chat, "mail", json_object_new_string(index % 4 == 3 ? "cyan" : "white"));
     json_object_object_add(root, "chat", chat);
     receive_comment(data, root);
@@ -484,6 +488,15 @@ static void registry_remove(void *data, struct wl_registry *registry, uint32_t n
 static const struct wl_registry_listener registry_listener = { registry_global, registry_remove };
 
 int main(int argc, char **argv) {
+    const char *locale = getenv("AUGMA_LOCALE");
+    char *language = g_strdup(locale ? locale : "ja");
+    for (char *p = language; *p; p++) if (*p == '-') *p = '_';
+    setenv("LANGUAGE", language, 1);
+    g_free(language);
+    setlocale(LC_MESSAGES, "C.UTF-8");
+    bindtextdomain("augma-plugin-jikkyo", JIKKO_LOCALEDIR);
+    bind_textdomain_codeset("augma-plugin-jikkyo", "UTF-8");
+    gtk_disable_setlocale();
     bool mock = argc == 2 && !strcmp(argv[1], "--mock");
     if (!mock && (argc != 5 || strcmp(argv[1], "--network-id") || strcmp(argv[3], "--service-id"))) return 2;
     int jk = mock ? 0 : channel_id(atoi(argv[2]), atoi(argv[4]));

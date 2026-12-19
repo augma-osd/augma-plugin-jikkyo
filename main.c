@@ -21,6 +21,9 @@
 
 #define N_(s) (s)
 
+/* The manifest label is rendered by Augma using this plugin's catalog. */
+static const char *const manifest_label __attribute__((unused)) = N_("plugin.jikkyo.label");
+
 typedef struct {
     char *text;
     double r, g, b;
@@ -313,9 +316,9 @@ static void receive_comment(App *app, struct json_object *root) {
 
 static gboolean mock_comment(gpointer data) {
     static const char *messages[] = {
-        N_("こんにちは、実況コメントの表示テストです"), "これはテレビで読みやすい大きさ？",
-        "右から左へ流れるコメント", "画面の動きは滑らかですか", "日本語 ABC 123 ♪",
-        "長めのコメントも同じ画面で確認できます", "映像と一緒に再生中", "色付きコメント"
+        N_("plugin.jikkyo.mock.greeting"), N_("plugin.jikkyo.mock.readable_size"),
+        N_("plugin.jikkyo.mock.right_to_left"), N_("plugin.jikkyo.mock.smooth_motion"), N_("plugin.jikkyo.mock.japanese_sample"),
+        N_("plugin.jikkyo.mock.long_comment"), N_("plugin.jikkyo.mock.playing_video"), N_("plugin.jikkyo.mock.colored_comment")
     };
     static unsigned int index;
     struct json_object *root = json_object_new_object();
@@ -488,12 +491,24 @@ static void registry_remove(void *data, struct wl_registry *registry, uint32_t n
 static const struct wl_registry_listener registry_listener = { registry_global, registry_remove };
 
 int main(int argc, char **argv) {
+    const char *all_locale = getenv("LC_ALL");
+    if (all_locale && all_locale[0]) {
+        char *saved_locale = g_strdup(all_locale);
+        const char *categories[] = { "LC_CTYPE", "LC_NUMERIC", "LC_TIME", "LC_COLLATE", "LC_MONETARY" };
+        for (size_t i = 0; i < sizeof(categories) / sizeof(categories[0]); i++)
+            setenv(categories[i], saved_locale, 1);
+        unsetenv("LC_ALL");
+        g_free(saved_locale);
+    }
+    setenv("LC_MESSAGES", "ja_JP.UTF-8", 1);
     const char *locale = getenv("AUGMA_LOCALE");
     char *language = g_strdup(locale ? locale : "ja");
     for (char *p = language; *p; p++) if (*p == '-') *p = '_';
-    setenv("LANGUAGE", language, 1);
+    char *languages = g_strdup_printf("%s:ja", language);
+    setenv("LANGUAGE", languages, 1);
+    g_free(languages);
     g_free(language);
-    setlocale(LC_MESSAGES, "C.UTF-8");
+    setlocale(LC_MESSAGES, "ja_JP.UTF-8");
     bindtextdomain("augma-plugin-jikkyo", JIKKO_LOCALEDIR);
     bind_textdomain_codeset("augma-plugin-jikkyo", "UTF-8");
     gtk_disable_setlocale();

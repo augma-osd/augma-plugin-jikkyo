@@ -1,6 +1,8 @@
 {
   "id": "jikko",
   "label": "実況コメント",
+  "label_key": "plugin.jikkyo.label",
+  "text_domain": "augma-plugin-jikkyo",
   "type": "live-overlay-v1",
   "default_enabled": true,
   "quick_tools": true,

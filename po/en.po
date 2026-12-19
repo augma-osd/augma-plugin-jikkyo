@@ -1,0 +1,54 @@
+# English translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 17:23+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: main.c:25
+msgid "plugin.jikkyo.label"
+msgstr "Live Comments"
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.greeting"
+msgstr "Hello, this is a live comment display test"
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.readable_size"
+msgstr "Is this size easy to read on TV?"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.right_to_left"
+msgstr "Comment scrolling from right to left"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.smooth_motion"
+msgstr "Is the motion on screen smooth?"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.japanese_sample"
+msgstr "Sample ABC 123 ♪"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.long_comment"
+msgstr "Longer comments can also be checked on the same screen"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.playing_video"
+msgstr "Playing alongside video"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.colored_comment"
+msgstr "Colored comment"

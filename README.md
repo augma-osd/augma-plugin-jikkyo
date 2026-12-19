@@ -12,8 +12,8 @@ Niconico comments.
 
 The plugin is enabled by default and exposes its toggle in TOOLS. A saved user
 choice remains in effect across restarts.
-The host stops the overlay while an OSD screen is open and resumes it on return
-to video, without changing the saved toggle.
+The host stops the overlay while an OSD screen or data-broadcast application is
+open and resumes it on return to video, without changing the saved toggle.
 
 Comments use a television-sized default (56 px at 1080p), with distinct small
 and large styles. Text is rendered once per comment and moved using cached

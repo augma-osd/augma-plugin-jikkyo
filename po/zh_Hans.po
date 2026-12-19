@@ -1,0 +1,54 @@
+# Chinese translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 17:23+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: main.c:25
+msgid "plugin.jikkyo.label"
+msgstr "实时弹幕"
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.greeting"
+msgstr "你好，这是实时弹幕显示测试"
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.readable_size"
+msgstr "这个字号在电视上容易看清吗？"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.right_to_left"
+msgstr "从右向左滚动的弹幕"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.smooth_motion"
+msgstr "画面滚动是否流畅？"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.japanese_sample"
+msgstr "简体中文 ABC 123 ♪"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.long_comment"
+msgstr "较长的弹幕也可以在同一画面中查看"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.playing_video"
+msgstr "正在与视频同步播放"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.colored_comment"
+msgstr "彩色弹幕"

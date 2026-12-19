@@ -1,0 +1,54 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 17:23+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.c:25
+msgid "plugin.jikkyo.label"
+msgstr ""
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.greeting"
+msgstr ""
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.readable_size"
+msgstr ""
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.right_to_left"
+msgstr ""
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.smooth_motion"
+msgstr ""
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.japanese_sample"
+msgstr ""
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.long_comment"
+msgstr ""
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.playing_video"
+msgstr ""
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.colored_comment"
+msgstr ""

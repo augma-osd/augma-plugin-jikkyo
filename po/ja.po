@@ -1,8 +1,43 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 17:23+0900\n"
 "Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "こんにちは、実況コメントの表示テストです"
+#: main.c:25
+msgid "plugin.jikkyo.label"
+msgstr "実況コメント"
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.greeting"
 msgstr "こんにちは、実況コメントの表示テストです"
+
+#: main.c:319
+msgid "plugin.jikkyo.mock.readable_size"
+msgstr "これはテレビで読みやすい大きさ？"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.right_to_left"
+msgstr "右から左へ流れるコメント"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.smooth_motion"
+msgstr "画面の動きは滑らかですか"
+
+#: main.c:320
+msgid "plugin.jikkyo.mock.japanese_sample"
+msgstr "日本語 ABC 123 ♪"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.long_comment"
+msgstr "長めのコメントも同じ画面で確認できます"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.playing_video"
+msgstr "映像と一緒に再生中"
+
+#: main.c:321
+msgid "plugin.jikkyo.mock.colored_comment"
+msgstr "色付きコメント"
